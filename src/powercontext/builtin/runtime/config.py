@@ -481,7 +481,6 @@ class InferenceConfig(BaseModel):
     embedding_batch_size: int = Field(default=10, ge=1)
     embedding_input_tokens_per_text_limit: _OptionalPositiveCount = None
     embedding_input_tokens_per_batch_limit: _OptionalPositiveCount = None
-    embedding_batch_items_limit: _OptionalPositiveCount = None
     embedding_estimator: str = "character:weighted"
     rerank_model: str | None = None
     rerank_base_url: AnyHttpUrl | None = None
@@ -686,7 +685,6 @@ class InferenceConfig(BaseModel):
         return EmbeddingBudget(
             max_input_tokens_per_text=self.embedding_input_tokens_per_text_limit,
             max_input_tokens_per_batch=self.embedding_input_tokens_per_batch_limit,
-            max_batch_items=self.embedding_batch_items_limit,
             estimator=estimator.profile,
         )
 

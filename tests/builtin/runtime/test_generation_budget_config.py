@@ -143,7 +143,7 @@ def test_generation_operation_allowance_requires_a_known_operation() -> None:
 
 
 def test_embedding_budget_declares_only_the_dimensions_the_deployment_set() -> None:
-    budget = _config(embedding_input_tokens_per_text_limit=128, embedding_batch_items_limit=8).embedding_budget
+    budget = _config(embedding_input_tokens_per_text_limit=128).embedding_budget
 
     assert budget.max_input_tokens_per_text == 128
     assert budget.max_input_tokens_per_batch is None
@@ -163,7 +163,7 @@ def test_embedding_budget_rejects_an_unknown_estimator_identity() -> None:
 
 def test_embedding_budget_rejects_a_boolean_count() -> None:
     with pytest.raises(ValidationError):
-        _config(embedding_batch_items_limit=True)
+        _config(embedding_input_tokens_per_batch_limit=True)
 
 
 def test_topic_stage_allowance_narrows_the_derived_stage_budget() -> None:
